@@ -711,6 +711,9 @@ func TestParseWindowsPortMetadataEnforcesSizeLimit(t *testing.T) {
 	ports, err := parseWindowsPortMetadata(label)
 	if err != nil || len(ports) != 1 || ports[0].Target != 80 {
 		t.Fatalf("valid metadata rejected: %#v, %v", ports, err)
+	}
+}
+
 func TestCurrentLinuxPortBindingsSkipsBadMetadata(t *testing.T) {
 	goodLabel := linuxPortLabelForTest(t, []api.Port{{HostIP: "127.0.0.1", Target: 80, Protocol: "tcp"}})
 	good := map[string]any{
